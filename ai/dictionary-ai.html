@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آکادمی آیولرن — دیکشنری اصطلاحات هوش مصنوعی (ترم ۱ تا ۵)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B2559;
+      --royal: #1D4ED8;
+      --blue: #1E40AF;
+      --sky: #3B82F6;
+      --maroon: #0F528A;
+      --green: #0F766E;
+      --border: #94a3b8;
+      --zebra: #f8fafc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      color: #111827;
+      font-family: "Vazirmatn", "Segoe UI", "Tahoma", sans-serif;
+      font-size: 10pt;
+      line-height: 1.52;
+    }
+
+    /* Top Interactive Toolbar (Hidden in Print / PDF) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #ffffff;
+      border-bottom: 2px solid #0B2559;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 3px 8px;
+      border-left: 1px solid #cbd5e1;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13px;
+      margin-left: 4px;
+    }
+
+    .brand-mini img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    .tab-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--navy);
+      padding: 5px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .tab-btn:hover { background: #e2e8f0; }
+
+    .tab-btn.active {
+      background: #0B2559;
+      color: #ffffff;
+      border-color: #0B2559;
+    }
+
+    .search-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      color: var(--navy);
+      background: #ffffff;
+      width: 220px;
+    }
+
+    .print-btn {
+      background: #0B2559;
+      color: #ffffff;
+      border: 1px solid #0B2559;
+      padding: 6px 14px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .print-btn:hover { background: #1E40AF; }
+
+    /* Sheet Wrapper */
+    .docs-wrap {
+      padding: 18px 10px 36px 10px;
+    }
+
+    .term-sheet {
+      width: 210mm;
+      margin: 0 auto 22px auto;
+      background: #ffffff;
+      padding: 10mm 11mm 11mm 11mm;
+      box-shadow: 0 2px 14px rgba(15, 23, 42, 0.10);
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Compact Classic Aiolearn Cheat-Sheet Header */
+    .cs-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7pt 11pt;
+      margin-bottom: 8pt;
+      border: 1.5px solid #0B2559;
+      border-top: 4px solid #0B2559;
+      background: #f8fbff;
+    }
+
+    .cs-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1.65;
+    }
+
+    .cs-logo {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 2px;
+    }
+
+    .cs-kicker {
+      font-size: 8.6pt;
+      font-weight: 700;
+      color: #1E40AF;
+      margin-bottom: 1.5pt;
+    }
+
+    .cs-title {
+      font-size: 12.2pt;
+      font-weight: 800;
+      color: #0B2559;
+      margin: 0;
+      line-height: 1.32;
+    }
+
+    .cs-meta {
+      text-align: left;
+      font-size: 8.4pt;
+      color: #334155;
+      line-height: 1.48;
+      flex: 0.72;
+    }
+
+    .cs-meta strong {
+      color: #0B2559;
+      display: block;
+      font-size: 9pt;
+    }
+
+    /* Section Block */
+    .cat-block {
+      margin-bottom: 7.5pt;
+    }
+
+    .cat-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .cat-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0B2559;
+      color: #ffffff;
+      font-size: 9.8pt;
+      font-weight: 700;
+      padding: 3.4pt 8pt;
+      margin: 0;
+      border-right: 4px solid #3B82F6;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .cat-tag {
+      font-size: 8pt;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.5pt 6pt;
+      border-radius: 2px;
+    }
+
+    table.dict-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.15pt;
+      line-height: 1.45;
+      direction: rtl;
+    }
+
+    table.dict-table th,
+    table.dict-table td {
+      border: 1px solid #cbd5e1;
+      padding: 3pt 5.5pt;
+      vertical-align: middle;
+    }
+
+    table.dict-table th {
+      background: #e6eef8;
+      color: #0B2559;
+      font-weight: 700;
+      font-size: 8.6pt;
+      text-align: right;
+      border-bottom: 1.5px solid #1E40AF;
+      padding: 2.6pt 5.5pt;
+    }
+
+    table.dict-table tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .col-term {
+      width: 23.5%;
+      direction: ltr;
+      text-align: left;
+      font-family: "Segoe UI", "Inter", "Consolas", sans-serif;
+      font-weight: 700;
+      color: #0B2559;
+      white-space: nowrap;
+    }
+
+    .col-pron {
+      width: 13%;
+      color: #1E40AF;
+      font-size: 8.5pt;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .col-def {
+      width: 63.5%;
+      color: #111827;
+      text-align: right;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: "Segoe UI", "Consolas", sans-serif;
+      font-weight: 600;
+      color: #0F528A;
+    }
+
+    .empty-msg {
+      display: none;
+      text-align: center;
+      padding: 18pt;
+      color: #475569;
+      font-size: 10pt;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      width: 210mm;
+      margin: 16pt auto;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 8mm 9.5mm 11mm 9.5mm;
+      @bottom-center {
+        content: "آکادمی آیولرن — واژه‌نامه تخصصی هوش مصنوعی   |   صفحه " counter(page, persian) " از " counter(pages, persian);
+        font-family: "Vazirmatn", "Segoe UI", "Tahoma", sans-serif;
+        font-size: 8.5pt;
+        color: #1e3a8a;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print { display: none !important; }
+      .docs-wrap { padding: 0; }
+      .term-sheet {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+      }
+      .term-sheet.visible-term ~ .term-sheet.visible-term {
+        break-before: page;
+        page-break-before: always;
+      }
+      tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="toolbar no-print" aria-label="ابزار کنترل دیکشنری">
+    <div class="toolbar-group">
+      <div class="brand-mini">
+        <img src="https://aiolearn.com/wp-content/uploads/2023/10/main-logo-aiolearn-300x300.webp" alt="آیولرن" onerror="this.style.display='none'">
+        <span>دیکشنری هوش مصنوعی</span>
+      </div>
+      <button class="tab-btn active" data-tab="all" onclick="selectTerm('all')">همه ترم‌ها</button>
+      <button class="tab-btn" data-tab="term1" onclick="selectTerm('term1')">ترم ۱ (+ عمومی)</button>
+      <button class="tab-btn" data-tab="term2" onclick="selectTerm('term2')">ترم ۲</button>
+      <button class="tab-btn" data-tab="term3" onclick="selectTerm('term3')">ترم ۳</button>
+      <button class="tab-btn" data-tab="term4" onclick="selectTerm('term4')">ترم ۴</button>
+      <button class="tab-btn" data-tab="term5" onclick="selectTerm('term5')">ترم ۵</button>
+    </div>
+    <div class="toolbar-group">
+      <input type="search" id="searchInput" class="search-box" placeholder="جستجوی اصطلاح یا معنی..." oninput="applyFilters()">
+      <button class="print-btn" onclick="window.print()">خروجی PDF</button>
+    </div>
+  </nav>
+
+  <main class="docs-wrap">
+
+    <!-- ==================== TERM 1 (+ GENERAL) ==================== -->
+    <article class="term-sheet visible-term" id="sheet-term1" data-term="term1">
+      <header class="cs-header">
+        <div class="cs-brand">
+          <img class="cs-logo" src="https://aiolearn.com/wp-content/uploads/2023/10/main-logo-aiolearn-300x300.webp" alt="لوگوی آکادمی آیولرن" onerror="this.style.display='none'">
+          <div>
+            <div class="cs-kicker">آکادمی آموزشی آیولرن — واژه‌نامه جیبی هنرجو</div>
+            <h1 class="cs-title">دیکشنری اصطلاحات پایتون مقدماتی و مفاهیم عمومی</h1>
+          </div>
+        </div>
+        <div class="cs-meta">
+          <strong>هوش مصنوعی — ترم ۱</strong>
+          <span>مبانی پایتون + اصطلاحات عمومی و کلاسی</span>
+        </div>
+      </header>
+
+      <section class="cat-block">
+        <h2 class="cat-title"><span>۱. مبانی برنامه‌نویسی پایتون و ساختارهای پایه</span><span class="cat-tag">ترم ۱</span></h2>
+        <table class="dict-table">
+          <thead><tr><th>اصطلاح</th><th>تلفظ</th><th>معنی و کاربرد کوتاه</th></tr></thead>
+          <tbody>
+            <tr><td class="col-term">Variable</td><td class="col-pron">وِری‌یِبِل</td><td class="col-def">ظرف نام‌دار در حافظه برای نگهداری موقت داده (با تعریف یا <span class="ltr">Declare</span> ایجاد می‌شود)</td></tr>
+            <tr><td class="col-term">Data Type &amp; Casting</td><td class="col-pron">دِیتا تایپ</td><td class="col-def">نوع داده (<span class="ltr">int, float, str, bool</span>) و تبدیل آن‌ها به یکدیگر با <span class="ltr">int() / str()</span></td></tr>
+            <tr><td class="col-term">Input / Output (I/O)</td><td class="col-pron">اینپوت / اَوت‌پوت</td><td class="col-def">دریافت داده از کاربر (<span class="ltr">input</span>) و نمایش خروجی یا نتیجه به او (<span class="ltr">print</span>)</td></tr>
+            <tr><td class="col-term">f-string &amp; Boolean</td><td class="col-pron">اِف‌اِسترینگ / بولین</td><td class="col-def">قرار دادن متغیر در متن با <span class="ltr">f&quot;{x}&quot;</span> و منطق دوحالته درست/غلط (<span class="ltr">True / False</span>)</td></tr>
+            <tr><td class="col-term">Operator</td><td class="col-pron">آپِرِیتور</td><td class="col-def">عملگرهای ریاضی (<span class="ltr">+ - * / // % **</span>)، مقایسه‌ای (<span class="ltr">== != &gt; &lt;</span>) و منطقی (<span class="ltr">and or not</span>)</td></tr>
+            <tr><td class="col-term">Condition &amp; Indentation</td><td class="col-pron">کاندیشِن</td><td class="col-def">تصمیم‌گیری شرطی (<span class="ltr">if / elif / else</span>) و تورفتگی خط برای تعیین محدوده بلوک کد</td></tr>
+            <tr><td class="col-term">Loop &amp; Iteration</td><td class="col-pron">لوپ / ایتِرِیشِن</td><td class="col-def">تکرار کد با <span class="ltr">for</span> یا <span class="ltr">while</span>؛ کنترل با <span class="ltr">break</span> / <span class="ltr">continue</span> (هشدار: حلقه بی‌نهایت)</td></tr>
+            <tr><td class="col-term">Index &amp; Slicing</td><td class="col-pron">ایندِکس / اِسلایس</td><td class="col-def">دسترسی به عضو بر اساس شماره جایگاه (شروع از ۰) و برش بخشی از لیست یا رشته</td></tr>
+            <tr><td class="col-term">List, Tuple &amp; Set</td><td class="col-pron">لیست / تاپِل / سِت</td><td class="col-def">لیست قابل تغییر (<span class="ltr">List</span>)، مجموعه تغییرناپذیر (<span class="ltr">Tuple</span>) و مجموعه بدون تکرار (<span class="ltr">Set</span>)</td></tr>
+            <tr><td class="col-term">Mutable vs Immutable</td><td class="col-pron">میوتِبِل</td><td class="col-def">ساختار قابل تغییر پس از ساخت (مثل <span class="ltr">List</span>) در برابر ساختار تغییرناپذیر (مثل <span class="ltr">str</span>)</td></tr>
+            <tr><td class="col-term">Dictionary</td><td class="col-pron">دیکشِنِری</td><td class="col-def">ساختار جفتِ «کلید: مقدار» (<span class="ltr">key: value</span>) برای جستجو و دسترسی سریع با نام کلید</td></tr>
+            <tr><td class="col-term">Function (Declare &amp; Call)</td><td class="col-pron">فانکشِن</td><td class="col-def">بلوک کد قابل تکرار (<span class="ltr">def</span>)؛ با نامش صدا زده (<span class="ltr">Call/Invoke</span>) و با <span class="ltr">return</span> خروجی می‌دهد</td></tr>
+            <tr><td class="col-term">Parameter vs Argument</td><td class="col-pron">پارامِتر / آرگیو</td><td class="col-def">نام ورودی (و مقدار پیش‌فرض <span class="ltr">Default</span>) در تعریف تابع در برابر مقدار واقعی ارسالی هنگام فراخوانی</td></tr>
+            <tr><td class="col-term">Scope &amp; Return vs Print</td><td class="col-pron">اِسکوپ / ریتِرن</td><td class="col-def">محدوده دید متغیر (محلی/سراسری) و تفاوت برگرداندن مقدار با <span class="ltr">return</span> در برابر چاپ آن</td></tr>
+            <tr><td class="col-term">Object, Method &amp; Module</td><td class="col-pron">آبجِکت / مِتُد</td><td class="col-def">شئ داده‌ای و توابع داخلی آن (مثل <span class="ltr">.append()</span>) و افزودن بسته‌های کد با <span class="ltr">import</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="cat-block">
+        <h2 class="cat-title"><span>۲. اصطلاحات عمومی برنامه‌نویسی، محیط کار و فضای کلاس</span><span class="cat-tag">عمومی و مشترک</span></h2>
+        <table class="dict-table">
+          <thead><tr><th>اصطلاح</th><th>تلفظ</th><th>معنی و کاربرد کوتاه</th></tr></thead>
+          <tbody>
+            <tr><td class="col-term">Source Code &amp; Algorithm</td><td class="col-pron">سورس کُد / الگوریتم</td><td class="col-def">متن کد خوانا برای انسان و گام‌های منطقی حل مسئله (پیش از آن: <span class="ltr">Flowchart / Pseudocode</span>)</td></tr>
+            <tr><td class="col-term">IDE / Code Editor</td><td class="col-pron">آی‌دی‌ای / اِدیتور</td><td class="col-def">محیط تخصصی کدنویسی و اجرا (مانند <span class="ltr">VS Code</span>، <span class="ltr">PyCharm</span> یا <span class="ltr">Google Colab</span>)</td></tr>
+            <tr><td class="col-term">Terminal / CLI</td><td class="col-pron">تِرمینال / سی‌اِل‌آی</td><td class="col-def">خط فرمان متنی برای اجرای دستورات سیستمی، اجرای فایل‌ها و نصب کتابخانه‌ها</td></tr>
+            <tr><td class="col-term">Syntax &amp; SyntaxError</td><td class="col-pron">سینتَکس</td><td class="col-def">قواعد نگارش کد و خطای نگارشی پیش از اجرا (مانند جاماندن پرانتز، دو نقطه یا تورفتگی غلط)</td></tr>
+            <tr><td class="col-term">Case-Sensitive</td><td class="col-pron">کِیس‌سِنسیتیو</td><td class="col-def">حساس بودن به حروف بزرگ و کوچک (در پایتون متغیر <span class="ltr">Score</span> با <span class="ltr">score</span> متفاوت است)</td></tr>
+            <tr><td class="col-term">Runtime Error &amp; Traceback</td><td class="col-pron">ران‌تایم / تِرِیس‌بَک</td><td class="col-def">خطای حین اجرا (<span class="ltr">ValueError</span>) و گزارش مسیر خطا که فایل و شماره خط دقیق را نشان می‌دهد</td></tr>
+            <tr><td class="col-term">Bug &amp; Debugging</td><td class="col-pron">باگ / دیباگ</td><td class="col-def">ایراد یا خطای منطقی در رفتار برنامه و فرایند جستجو، عیب‌یابی و برطرف کردن آن</td></tr>
+            <tr><td class="col-term">Comment &amp; Markdown</td><td class="col-pron">کامِنت / مارک‌داون</td><td class="col-def">توضیح غیرقابل اجرا با <span class="ltr">#</span> در کد و قالب متنی <span class="ltr">.md</span> برای مستندسازی (<span class="ltr">README.md</span>)</td></tr>
+            <tr><td class="col-term">Compile vs Interpret</td><td class="col-pron">کامپایل / اینتِرپرِت</td><td class="col-def">ترجمه یکجای کل کد پیش از اجرا در برابر اجرای خط‌به‌خط کد توسط مفسر (مثل پایتون)</td></tr>
+            <tr><td class="col-term">Script vs Notebook</td><td class="col-pron">اِسکریپت / نوت‌بوک</td><td class="col-def">فایل کد یکپارچه (<span class="ltr">.py</span>) در برابر دفترچه تعاملی سلول‌به‌سلول (<span class="ltr">.ipynb</span> / <span class="ltr">Jupyter</span>)</td></tr>
+            <tr><td class="col-term">Path &amp; File I/O</td><td class="col-pron">پَث / فایل آی‌او</td><td class="col-def">مسیر نسبی یا کامل فایل در سیستم و خواندن/نوشتن فایل‌ها با <span class="ltr">with open()</span></td></tr>
+            <tr><td class="col-term">pip, venv &amp; Dependencies</td><td class="col-pron">پیپ / وِنو</td><td class="col-def">نصب بسته‌ها با <span class="ltr">pip</span>، محیط ایزوله <span class="ltr">venv</span> و فایل <span class="ltr">requirements.txt</span> برای وابستگی‌ها</td></tr>
+            <tr><td class="col-term">Framework vs Library</td><td class="col-pron">فِرِیم‌وُرک / لایبْرِری</td><td class="col-def">چارچوب تعیین‌کننده ساختار کل پروژه در برابر ابزارهای آماده‌ای که در کد صدا می‌زنید</td></tr>
+            <tr><td class="col-term">Documentation &amp; Open Source</td><td class="col-pron">داکس / اُپِن سورس</td><td class="col-def">مستندات رسمی مرجع زبان/کتابخانه و کدهای متن‌باز با دسترسی و مشارکت عمومی</td></tr>
+            <tr><td class="col-term">Repository (Repo) &amp; Git</td><td class="col-pron">ریپو / گیت</td><td class="col-def">مخزن نگهداری کد پروژه (مثل <span class="ltr">GitHub</span>) و ثبت تغییرات (<span class="ltr">Commit</span>)، ارسال (<span class="ltr">Push</span>) و دریافت (<span class="ltr">Pull</span>)</td></tr>
+            <tr><td class="col-term">Branch &amp; Pull Request (PR)</td><td class="col-pron">بِرَنچ / پی‌آر</td><td class="col-def">ساخت شاخه مجزا برای تغییرات ایمن و درخواست بازبینی و ادغام (<span class="ltr">Merge</span>) با کد اصلی</td></tr>
+            <tr><td class="col-term">Hardcode</td><td class="col-pron">هاردکُد</td><td class="col-def">نوشتن مستقیم مقدار ثابت درون کد به‌جای دریافت پویا از کاربر یا فایل تنظیمات</td></tr>
+            <tr><td class="col-term">Clean Code, Refactor &amp; DRY</td><td class="col-pron">ریفَکتور / دی‌آروای</td><td class="col-def">کد خوانا، بازنویسی ساختار بدون تغییر خروجی و پرهیز از کپی‌پیست کد تکراری</td></tr>
+            <tr><td class="col-term">Frontend / Backend / DB</td><td class="col-pron">فِرانت / بَک‌اِند</td><td class="col-def">رابط ظاهری کاربر در برابر منطق سرور و پایگاه‌داده (<span class="ltr">Database</span>) برای ذخیره دائمی اطلاعات</td></tr>
+            <tr><td class="col-term">localhost, Port &amp; .env</td><td class="col-pron">لوکال‌هاست / پورت</td><td class="col-def">آدرس سیستم شخصی (<span class="ltr">127.0.0.1</span>)، درگاه اجرا و فایل <span class="ltr">.env</span> برای نگهداری کلیدهای محرمانه</td></tr>
+            <tr><td class="col-term">Deploy, Ship &amp; Version</td><td class="col-pron">دیپلوی / شیپ</td><td class="col-def">انتشار و استقرار پروژه روی سرور واقعی (<span class="ltr">Production</span>) همراه با شماره‌گذاری نسخه (<span class="ltr">Release</span>)</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </article>
+
+    <!-- ==================== TERM 2 ==================== -->
+    <article class="term-sheet visible-term" id="sheet-term2" data-term="term2">
+      <header class="cs-header">
+        <div class="cs-brand">
+          <img class="cs-logo" src="https://aiolearn.com/wp-content/uploads/2023/10/main-logo-aiolearn-300x300.webp" alt="لوگوی آکادمی آیولرن" onerror="this.style.display='none'">
+          <div>
+            <div class="cs-kicker">آکادمی آموزشی آیولرن — واژه‌نامه جیبی هنرجو</div>
+            <h1 class="cs-title">دیکشنری اصطلاحات علم داده و یادگیری ماشین مقدماتی</h1>
+          </div>
+        </div>
+        <div class="cs-meta">
+          <strong>هوش مصنوعی — ترم ۲</strong>
+          <span>NumPy، Pandas، رسم نمودار، پیش‌پردازش و Scikit-learn</span>
+        </div>
+      </header>
+
+      <section class="cat-block">
+        <h2 class="cat-title"><span>۱. کار با داده، کتابخانه‌ها و آماده‌سازی (Data &amp; Preprocessing)</span><span class="cat-tag">ترم ۲</span></h2>
+        <table class="dict-table">
+          <thead><tr><th>اصطلاح</th><th>تلفظ</th><th>معنی و کاربرد کوتاه</th></tr></thead>
+          <tbody>
+            <tr><td class="col-term">AI / ML / DL Hierarchy</td><td class="col-pron">سلسله‌مراتب هوش</td><td class="col-def"><span class="ltr">AI</span> مفهوم کلی، <span class="ltr">ML</span> یادگیری الگو از داده و <span class="ltr">DL</span> زیرشاخه‌ای با شبکه‌های عصبی چندلایه است</td></tr>
+            <tr><td class="col-term">Alias (np, pd, plt, sns)</td><td class="col-pron">اِیلی‌یَس</td><td class="col-def">نام مستعار کوتاه برای کتابخانه‌ها هنگام فراخوانی در پایتون با کلیدواژه <span class="ltr">as</span></td></tr>
+            <tr><td class="col-term">Array &amp; Vectorization</td><td class="col-pron">اَرِی / وِکتورایز</td><td class="col-def">آرایه عددی <span class="ltr">NumPy</span> و انجام عملیات ریاضی هم‌زمان روی کل آرایه بدون حلقه <span class="ltr">for</span></td></tr>
+            <tr><td class="col-term">Shape, ndim &amp; Reshape</td><td class="col-pron">شِیپ / ریشِیپ</td><td class="col-def">تعداد سطر و ستون، تعداد ابعاد آرایه و تغییر شکل ابعاد داده بدون تغییر مقادیر</td></tr>
+            <tr><td class="col-term">Series &amp; DataFrame</td><td class="col-pron">سِریز / دِیتافِرِیم</td><td class="col-def">ستون تک‌بعدی و جدول دو‌بعدی سطر و ستونی در کتابخانه <span class="ltr">Pandas</span></td></tr>
+            <tr><td class="col-term">Dataset &amp; CSV</td><td class="col-pron">دِیتاسِت / سی‌اِس‌وی</td><td class="col-def">مجموعه داده‌های ساختاریافته و قالب متنی رایج با جداکننده کاما برای ذخیره جدول</td></tr>
+            <tr><td class="col-term">Data Visualization</td><td class="col-pron">ویژوآلایزِیشِن</td><td class="col-def">نمایش بصری الگوها با نمودارهای <span class="ltr">Scatter</span>، <span class="ltr">Bar</span>، <span class="ltr">Histogram</span> و <span class="ltr">Box Plot</span></td></tr>
+            <tr><td class="col-term">Correlation &amp; Heatmap</td><td class="col-pron">کُرِلِیشِن / هیت‌مَپ</td><td class="col-def">میزان همبستگی دو ستون عددی (بین ۱- تا ۱+) و نمایش رنگی ماتریس همبستگی</td></tr>
+            <tr><td class="col-term">Dirty Data &amp; Cleaning</td><td class="col-pron">دیتا کلینینگ</td><td class="col-def">داده‌های ناقص، غلط یا تکراری و فرایند پاکسازی آن‌ها پیش از ورود به مدل یادگیری</td></tr>
+            <tr><td class="col-term">Missing Value (NaN)</td><td class="col-pron">میسینگ وَلیو</td><td class="col-def">خانه خالی یا مقدار ثبت‌نشده که با حذف (<span class="ltr">dropna</span>) یا جایگزینی (<span class="ltr">fillna</span>) مدیریت می‌شود</td></tr>
+            <tr><td class="col-term">Duplicate &amp; Outlier</td><td class="col-pron">داپلیکِیت / اَوت‌لایر</td><td class="col-def">ردیف‌های تکراری و داده‌های پرت غیرعادی (قابل تشخیص با <span class="ltr">Box Plot</span>)</td></tr>
+            <tr><td class="col-term">Scaling</td><td class="col-pron">اِسکِیلینگ</td><td class="col-def">هم‌مقیاس کردن اعداد (<span class="ltr">StandardScaler</span>، <span class="ltr">MinMaxScaler</span> و <span class="ltr">RobustScaler</span> مقاوم به داده پرت)</td></tr>
+            <tr><td class="col-term">Encoding</td><td class="col-pron">اِنکودینگ</td><td class="col-def">تبدیل ستون‌های متنی و دسته‌ای به عدد (<span class="ltr">LabelEncoder</span>، <span class="ltr">OrdinalEncoder</span>، <span class="ltr">OneHotEncoder</span>)</td></tr>
+            <tr><td class="col-term">map() vs replace()</td><td class="col-pron">مَپ / ریپلِیس</td><td class="col-def">تبدیل یا جایگزینی مقادیر ستون؛ در <span class="ltr">map</span> مقدار ناموجود در دیکشنری به <span class="ltr">NaN</span> تبدیل می‌شود</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="cat-block">
+        <h2 class="cat-title"><span>۲. مدل‌سازی، الگوریتم‌ها و ارزیابی پایه (Machine Learning)</span><span class="cat-tag">ترم ۲</span></h2>
+        <table class="dict-table">
+          <thead><tr><th>اصطلاح</th><th>تلفظ</th><th>معنی و کاربرد کوتاه</th></tr></thead>
+          <tbody>
+            <tr><td class="col-term">Features (X) &amp; Target (y)</td><td class="col-pron">فیچِر / تارگِت</td><td class="col-def">ستون‌های ورودی برای آموزش مدل (<span class="ltr">X</span>) در برابر ستون هدف یا مقدار خروجی (<span class="ltr">y</span>)</td></tr>
+            <tr><td class="col-term">Train / Test Split</td><td class="col-pron">تِرِین تِست اِسپلیت</td><td class="col-def">تقسیم داده به بخش آموزش (معمولاً ۸۰٪) و بخش آزمون دیده‌نشده (۲۰٪) برای سنجش واقعی</td></tr>
+            <tr><td class="col-term">Data Leakage</td><td class="col-pron">دِیتا لیکِیج</td><td class="col-def">نشت اطلاعات داده آزمون به آموزش (مانند اجرای <span class="ltr">fit_transform</span> پیش از تقسیم داده)</td></tr>
+            <tr><td class="col-term">Pipeline</td><td class="col-pron">پایپ‌لاین</td><td class="col-def">زنجیره‌سازی خودکار پیش‌پردازش و مدل در <span class="ltr">sklearn</span> برای جلوگیری از نشت داده و تکرار کد</td></tr>
+            <tr><td class="col-term">Supervised / Unsupervised / RL</td><td class="col-pron">انواع یادگیری</td><td class="col-def">با برچسب (<span class="ltr">Supervised</span>)، بدون برچسب (<span class="ltr">Unsupervised</span>) و یادگیری تقویتی با پاداش/جریمه (<span class="ltr">RL</span>)</td></tr>
+            <tr><td class="col-term">Regression vs Classification</td><td class="col-pron">رِگرِشِن / کِلَس</td><td class="col-def">پیش‌بینی مقدار عددی پیوسته (قیمت، نمره) در برابر پیش‌بینی دسته مشخص (اسپم یا عادی)</td></tr>
+            <tr><td class="col-term">Linear &amp; Logistic Reg.</td><td class="col-pron">لینی‌یِر / لاجستیک</td><td class="col-def">مدل خطی برای رگرسیون (<span class="ltr">Linear</span>) و مدل احتمالاتی با مرز خطی برای طبقه‌بندی (<span class="ltr">Logistic</span>)</td></tr>
+            <tr><td class="col-term">Decision Tree &amp; Random Forest</td><td class="col-pron">رَندوم فارِست</td><td class="col-def">ساختار قواعد شرطی درختی و ترکیب چند درخت برای افزایش دقت و کاهش بیش‌برازش</td></tr>
+            <tr><td class="col-term">KNN &amp; SVM</td><td class="col-pron">کِی‌اِن‌اِن / اِس‌وی‌اِم</td><td class="col-def">تصمیم بر پایه نزدیک‌ترین همسایه‌ها (<span class="ltr">KNN</span>) یا یافتن مرز جداکننده با بیشترین حاشیه (<span class="ltr">SVM</span>)</td></tr>
+            <tr><td class="col-term">Hyperparameter</td><td class="col-pron">هایپِرپارامِتر</td><td class="col-def">تنظیمات دستی مدل پیش از آموزش (مانند تعداد همسایه <span class="ltr">n_neighbors</span> یا <span class="ltr">random_state</span>)</td></tr>
+            <tr><td class="col-term">MAE &amp; MSE</td><td class="col-pron">اِم‌اِی‌ای / اِم‌اِس‌ای</td><td class="col-def">معیارهای خطای رگرسیون؛ <span class="ltr">MSE</span> به دلیل توان دو گرفتن، خطاهای بزرگ را بیشتر جریمه می‌کند</td></tr>
+            <tr><td class="col-term">Accuracy &amp; Imbalanced Data</td><td class="col-pron">اَکیورِسی</td><td class="col-def">نسبت پیش‌بینی‌های درست؛ در داده‌های نامتوازن (مثلاً ۹۵٪ به ۵٪) به‌تنهایی گمراه‌کننده است</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </article>
+
+    <!-- ==================== TERM 3 ==================== -->
+    <article class="term-sheet visible-term" id="sheet-term3" data-term="term3">
+      <header class="cs-header">
+        <div class="cs-brand">
+          <img class="cs-logo" src="https://aiolearn.com/wp-content/uploads/2023/10/main-logo-aiolearn-300x300.webp" alt="لوگوی آکادمی آیولرن" onerror="this.style.display='none'">
+          <div>
+            <div class="cs-kicker">آکادمی آموزشی آیولرن — واژه‌نامه جیبی هنرجو</div>
+            <h1 class="cs-title">دیکشنری اصطلاحات یادگیری ماشین پیشرفته، NLP و سیگنال</h1>
+          </div>
+        </div>
+        <div class="cs-meta">
+          <strong>هوش مصنوعی — ترم ۳</strong>
+          <span>مدل‌های تکمیلی، پردازش متن و صوت، معیارهای دقیق، API و Streamlit</span>
+        </div>
+      </header>
+
+      <section class="cat-block">
+        <h2 class="cat-title"><span>۱. مدل‌های تکمیلی، پردازش زبان طبیعی (NLP) و سیگنال</span><span class="cat-tag">ترم ۳</span></h2>
+        <table class="dict-table">
+          <thead><tr><th>اصطلاح</th><th>تلفظ</th><th>معنی و کاربرد کوتاه</th></tr></thead>
+          <tbody>
+            <tr><td class="col-term">Naive Bayes</td><td class="col-pron">نایو بِیز</td><td class="col-def">مدل طبقه‌بندی احتمالاتی سریع؛ <span class="ltr">MultinomialNB</span> مناسب متن و <span class="ltr">GaussianNB</span> مناسب اعداد پیوسته</td></tr>
+            <tr><td class="col-term">Clustering (K-Means)</td><td class="col-pron">کلاستِرینگ</td><td class="col-def">الگوریتم بدون‌نظارت برای گروه‌بندی خودکار داده‌های مشابه در <span class="ltr">n_clusters</span> خوشه</td></tr>
+            <tr><td class="col-term">Dim. Reduction (PCA)</td><td class="col-pron">پی‌سی‌اِی</td><td class="col-def">کاهش تعداد ستون‌های زیاد و هم‌بسته به ابعاد کمتر همراه با حفظ اطلاعات اصلی</td></tr>
+            <tr><td class="col-term">NLP</td><td class="col-pron">اِن‌اِل‌پی</td><td class="col-def">پردازش زبان طبیعی؛ تبدیل متن انسان به ساختار عددی قابل تحلیل توسط الگوریتم‌ها</td></tr>
+            <tr><td class="col-term">Tokenization</td><td class="col-pron">توکِنایْزِیشِن</td><td class="col-def">شکستن متن به بخش‌های کوچک‌تر (کلمه یا زیرکلمه) به نام توکن با ابزارهایی مثل <span class="ltr">NLTK</span></td></tr>
+            <tr><td class="col-term">Stop Words</td><td class="col-pron">اِستاپ وُردز</td><td class="col-def">کلمات پرتکرار کم‌اطلاعات (مثل <span class="ltr">the, is</span>)؛ در تحلیل احساسات کلمات منفی مثل <span class="ltr">not</span> حذف نمی‌شوند</td></tr>
+            <tr><td class="col-term">Stemming</td><td class="col-pron">اِستِمینگ</td><td class="col-def">حذف پسوندها برای رساندن شکل‌های مختلف یک کلمه به ریشه مشترک ساده‌تر</td></tr>
+            <tr><td class="col-term">TF-IDF</td><td class="col-pron">تی‌اِف آی‌دی‌اِف</td><td class="col-def">وزن‌دهی به اهمیت کلمات بر پایه تکرار در سند (<span class="ltr">TF</span>) و کمیابی آن کلمه در کل متون (<span class="ltr">IDF</span>)</td></tr>
+            <tr><td class="col-term">Cosine Similarity</td><td class="col-pron">کوساین سیمیلاریتی</td><td class="col-def">سنجش شباهت زاویه دو بردار از ۰ تا ۱؛ در <span class="ltr">TF-IDF</span> هم‌پوشانی واژگان مشترک را می‌سنجد</td></tr>
+            <tr><td class="col-term">Recommendation System</td><td class="col-pron">ریکامِندِیشِن</td><td class="col-def">سیستم پیشنهاددهنده محتوای مشابه (فیلم، کتاب، محصول) بر پایه شباهت ویژگی‌ها</td></tr>
+            <tr><td class="col-term">Continuous vs Discrete</td><td class="col-pron">پیوسته / گسسته</td><td class="col-def">موج صوتی پیوسته در محیط واقعی در برابر اعداد نمونه‌برداری‌شده و ذخیره شده در کامپیوتر</td></tr>
+            <tr><td class="col-term">Sampling Rate &amp; Nyquist</td><td class="col-pron">سَمپْلینگ / نایکویست</td><td class="col-def">تعداد نمونه صدا در ثانیه؛ برای نبود اعوجاج (<span class="ltr">Aliasing</span>) باید حداقل ۲ برابر بیشترین فرکانس باشد</td></tr>
+            <tr><td class="col-term">Amplitude &amp; Frequency</td><td class="col-pron">آمپلیتود / فِریکو</td><td class="col-def">دامنه یا شدت بلندی صدا در برابر فرکانس پایه (<span class="ltr">F0</span>) که زیر و بمی صدا را تعیین می‌کند</td></tr>
+            <tr><td class="col-term">MFCC &amp; Spectral Features</td><td class="col-pron">اِم‌اِف‌سی‌سی</td><td class="col-def">ضرایب طیف صدا (<span class="ltr">MFCC</span>)، انرژی (<span class="ltr">RMS</span>)، نرخ عبور از صفر (<span class="ltr">ZCR</span>) و مرکز/پهنای باند طیفی</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="cat-block">
+        <h2 class="cat-title"><span>۲. معیارهای دقیق ارزیابی، اعتبارسنجی، API و ساخت برنامه</span><span class="cat-tag">ترم ۳</span></h2>
+        <table class="dict-table">
+          <thead><tr><th>اصطلاح</th><th>تلفظ</th><th>معنی و کاربرد کوتاه</th></tr></thead>
+          <tbody>
+            <tr><td class="col-term">Confusion Matrix</td><td class="col-pron">کانفیوژِن مِیتریکس</td><td class="col-def">ماتریس نمایش تعداد پیش‌بینی‌های درست و غلط مدل به تفکیک هر کلاس واقعی و پیش‌بینی‌شده</td></tr>
+            <tr><td class="col-term">Precision &amp; Recall</td><td class="col-pron">پِریسیژِن / ریکال</td><td class="col-def">صحت موارد مثبتِ اعلام‌شده (<span class="ltr">Precision</span>) در برابر میزان کشف مثبت‌های واقعی (<span class="ltr">Recall</span>)</td></tr>
+            <tr><td class="col-term">F1-Score &amp; average</td><td class="col-pron">اِف‌وان اسکور</td><td class="col-def">تعادل بین <span class="ltr">Precision</span> و <span class="ltr">Recall</span>؛ در مسائل چندکلاسه تعیین <span class="ltr">average=&#x27;macro/weighted&#x27;</span> لازم است</td></tr>
+            <tr><td class="col-term">ROC-AUC</td><td class="col-pron">آر‌او‌سی اِی‌یو‌سی</td><td class="col-def">سطح زیر منحنی تفکیک کلاس‌ها؛ ۰.۵ معادل حدس تصادفی و نزدیک ۱ بهترین عملکرد است</td></tr>
+            <tr><td class="col-term">R² (R-Squared)</td><td class="col-pron">آر‌دو</td><td class="col-def">ضریب تعیین در رگرسیون که نشان می‌دهد مدل چقدر بهتر از پیش‌بینی میانگین عمل کرده است</td></tr>
+            <tr><td class="col-term">Cross-Validation (K-Fold)</td><td class="col-pron">کراس وَلیدِیشِن</td><td class="col-def">آزمون چندباره مدل روی برش‌های مختلف داده؛ در طبقه‌بندی نامتوازن از <span class="ltr">StratifiedKFold</span> استفاده می‌شود</td></tr>
+            <tr><td class="col-term">API &amp; JSON</td><td class="col-pron">اِی‌پی‌آی / جِی‌سان</td><td class="col-def">رابط ارتباطی نرم‌افزارها برای دریافت داده از سرور و قالب متنی شبیه دیکشنری پایتون (<span class="ltr">JSON</span>)</td></tr>
+            <tr><td class="col-term">Status Code (200/404/500)</td><td class="col-pron">اِستَتوس کُد</td><td class="col-def">کد وضعیت پاسخ سرور: ۲۰۰ موفق، ۴۰۴ مسیر یافت نشد و ۵۰۰ خطای داخلی سرور</td></tr>
+            <tr><td class="col-term">Streamlit</td><td class="col-pron">اِستریم‌لیت</td><td class="col-def">کتابخانه پایتونی ساخت سریع رابط کاربری تعاملی تحت وب برای مدل‌ها بدون نوشتن HTML/CSS</td></tr>
+            <tr><td class="col-term">Serialization (Pickle/Joblib)</td><td class="col-pron">پیکِل / جاب‌لیب</td><td class="col-def">ذخیره مدل آموزش‌دیده در فایل (هشدار امنیتی: فایل <span class="ltr">.pkl</span> ناشناس را هرگز بارگذاری نکنید)</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </article>
+
+    <!-- ==================== TERM 4 ==================== -->
+    <article class="term-sheet visible-term" id="sheet-term4" data-term="term4">
+      <header class="cs-header">
+        <div class="cs-brand">
+          <img class="cs-logo" src="https://aiolearn.com/wp-content/uploads/2023/10/main-logo-aiolearn-300x300.webp" alt="لوگوی آکادمی آیولرن" onerror="this.style.display='none'">
+          <div>
+            <div class="cs-kicker">آکادمی آموزشی آیولرن — واژه‌نامه جیبی هنرجو</div>
+            <h1 class="cs-title">دیکشنری اصطلاحات شبکه‌های عصبی و یادگیری عمیق</h1>
+          </div>
+        </div>
+        <div class="cs-meta">
+          <strong>هوش مصنوعی — ترم ۴</strong>
+          <span>ANN، توابع فعال‌سازی و خطا، MLP، CNN، RNN/LSTM و کنترل بیش‌برازش</span>
+        </div>
+      </header>
+
+      <section class="cat-block">
+        <h2 class="cat-title"><span>۱. ساختار شبکه عصبی، توابع فعال‌سازی، خطا و بهینه‌سازها</span><span class="cat-tag">ترم ۴</span></h2>
+        <table class="dict-table">
+          <thead><tr><th>اصطلاح</th><th>تلفظ</th><th>معنی و کاربرد کوتاه</th></tr></thead>
+          <tbody>
+            <tr><td class="col-term">Deep Learning &amp; ANN</td><td class="col-pron">دیپ لِرنینگ / اِی‌اِن‌اِن</td><td class="col-def">یادگیری عمیق و شبکه عصبی مصنوعی الهام‌گرفته از ارتباط نورون‌های مغز انسان</td></tr>
+            <tr><td class="col-term">Neuron, Weight &amp; Bias</td><td class="col-pron">نورون / وِیت / بایاس</td><td class="col-def">واحد پردازش که ورودی را در ضریب اهمیت (<span class="ltr">Weight</span>) ضرب، با <span class="ltr">Bias</span> جمع و از فعال‌سازی رد می‌کند</td></tr>
+            <tr><td class="col-term">Input / Hidden / Output</td><td class="col-pron">لِیِرز</td><td class="col-def">لایه ورودی دریافت داده، لایه‌های پنهان یادگیری الگوها و لایه خروجی پیش‌بینی نهایی</td></tr>
+            <tr><td class="col-term">Dense Layer</td><td class="col-pron">دِنس لِیِر</td><td class="col-def">لایه کاملاً متصل که هر نورون آن به تمامی نورون‌های لایه قبل وصل است</td></tr>
+            <tr><td class="col-term">TensorFlow &amp; Keras</td><td class="col-pron">تِنسورفلو / کِراس</td><td class="col-def">چارچوب یادگیری عمیق و رابط کاربری ساده آن برای طراحی، کامپایل و آموزش شبکه‌ها</td></tr>
+            <tr><td class="col-term">Activation Function</td><td class="col-pron">اَکتیوِیشِن</td><td class="col-def">تابع غیرخطی‌ساز خروجی نورون تا شبکه بتواند روابط غیرخطی و پیچیده را یاد بگیرد</td></tr>
+            <tr><td class="col-term">ReLU &amp; Linear</td><td class="col-pron">رِلو / لینی‌یِر</td><td class="col-def"><span class="ltr">ReLU</span> انتخاب اول لایه‌های پنهان (صفر کردن منفی‌ها) و <span class="ltr">Linear</span> مخصوص خروجی رگرسیون</td></tr>
+            <tr><td class="col-term">Sigmoid &amp; Softmax</td><td class="col-pron">سیگموید / سافتمَکس</td><td class="col-def">تولید احتمال در خروجی؛ <span class="ltr">Sigmoid</span> (۰ تا ۱) برای ۲ کلاس و <span class="ltr">Softmax</span> برای چندکلاسه</td></tr>
+            <tr><td class="col-term">Tanh &amp; Vanishing Grad.</td><td class="col-pron">تَن‌اِیچ</td><td class="col-def">تابع صفرمحور (۱- تا ۱)؛ در شبکه‌های خیلی عمیق برخی توابع باعث محو شدن گرادیان می‌شوند</td></tr>
+            <tr><td class="col-term">Loss Function</td><td class="col-pron">لاس فانکشِن</td><td class="col-def">محاسبه خطای شبکه؛ <span class="ltr">Binary/Categorical/Sparse Crossentropy</span> (طبقه‌بندی) و <span class="ltr">MSE/MAE</span> (رگرسیون)</td></tr>
+            <tr><td class="col-term">Gradient Descent</td><td class="col-pron">گِرَدیِنت دیسِنت</td><td class="col-def">الگوریتم پایه بهینه‌سازی که وزن‌ها را پله‌پله در جهت کاهش تابع خطا اصلاح می‌کند</td></tr>
+            <tr><td class="col-term">Optimizer (Adam/SGD)</td><td class="col-pron">آپتیمایْزِر</td><td class="col-def">الگوریتم اصلاح وزن‌ها برای کاهش خطا؛ <span class="ltr">Adam</span> سریع‌ترین پیش‌فرض و <span class="ltr">RMSprop</span> قوی در دنباله‌هاست</td></tr>
+            <tr><td class="col-term">Epoch &amp; Batch Size</td><td class="col-pron">ایپاک / بَچ سایز</td><td class="col-def">یک دور مرور کل داده‌ها (<span class="ltr">Epoch</span>) در دسته‌های کوچک (<span class="ltr">Batch</span>)؛ بچ کوچک‌تر سریع‌تر ولی نویزی‌تر است</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="cat-block">
+        <h2 class="cat-title"><span>۲. معماری‌های عمیق (MLP، CNN، RNN، LSTM) و تحلیل برازش مدل</span><span class="cat-tag">ترم ۴</span></h2>
+        <table class="dict-table">
+          <thead><tr><th>اصطلاح</th><th>تلفظ</th><th>معنی و کاربرد کوتاه</th></tr></thead>
+          <tbody>
+            <tr><td class="col-term">MLP</td><td class="col-pron">اِم‌اِل‌پی</td><td class="col-def">شبکه عصبی چندلایه پایه متشکل از لایه‌های <span class="ltr">Dense</span> برای داده‌های جدولی بزرگ و بردارهای عددی</td></tr>
+            <tr><td class="col-term">Rescaling (1./255)</td><td class="col-pron">ری‌اِسکِیلینگ</td><td class="col-def">لایه نرمال‌سازی مقادیر پیکسل تصویر از بازه ۰ تا ۲۵۵ به ۰ تا ۱ پیش از لایه‌های <span class="ltr">CNN</span></td></tr>
+            <tr><td class="col-term">CNN (Conv2D &amp; Pooling)</td><td class="col-pron">سی‌اِن‌اِن</td><td class="col-def">شبکه کانولوشنی تصویر با فیلتر استخراج ویژگی (<span class="ltr">Conv2D</span>) و کاهش ابعاد (<span class="ltr">MaxPooling2D</span>)</td></tr>
+            <tr><td class="col-term">Feature Map &amp; Flatten</td><td class="col-pron">فیچِر مَپ / فِلَتِن</td><td class="col-def">خروجی فیلترها روی تصویر و لایه تبدیل‌کننده آرایه چندبعدی به بردار یک‌بعدی برای <span class="ltr">Dense</span></td></tr>
+            <tr><td class="col-term">Sequential Data &amp; RNN</td><td class="col-pron">آر‌اِن‌اِن</td><td class="col-def">داده‌های وابسته به ترتیب (متن، صدا، زمان) و شبکه بازگشتی دارای وضعیت داخلی (<span class="ltr">Hidden State</span>)</td></tr>
+            <tr><td class="col-term">Word Embedding</td><td class="col-pron">وُرد اِمبِدینگ</td><td class="col-def">تبدیل شماره کلمات به بردارهای عددی پیوسته که نزدیکی معنایی واژگان را یاد می‌گیرد</td></tr>
+            <tr><td class="col-term">LSTM &amp; Gates</td><td class="col-pron">اِل‌اِس‌تی‌اِم</td><td class="col-def">حافظه کوتاه‌مدت بلند با گیت‌های فراموشی، ورودی و خروجی برای حفظ اطلاعات در دنباله‌های طولانی</td></tr>
+            <tr><td class="col-term">Bidirectional Layer</td><td class="col-pron">بایدایْرِکشِنال</td><td class="col-def">پردازش دنباله از دو جهت (رفت و برگشت)؛ مناسب متن کامل و نامناسب پیش‌بینی آینده لحظه‌ای</td></tr>
+            <tr><td class="col-term">Validation Data</td><td class="col-pron">وَلیدِیشِن دِیتا</td><td class="col-def">بخش جداگانه از داده برای پایش عملکرد مدل حین آموزش پیش از ارزیابی نهایی روی <span class="ltr">Test</span></td></tr>
+            <tr><td class="col-term">Learning Curve</td><td class="col-pron">لِرنینگ کِرو</td><td class="col-def">نمودار تغییرات <span class="ltr">Loss</span> و <span class="ltr">Accuracy</span> آموزش و اعتبارسنجی در طول <span class="ltr">Epoch</span>ها برای تشخیص برازش</td></tr>
+            <tr><td class="col-term">Overfitting vs Underfitting</td><td class="col-pron">اُوِرفیتینگ / آندِر</td><td class="col-def">حفظ کردن داده آموزش و ضعف روی داده جدید در برابر ناتوانی مدل در یادگیری الگوی اصلی</td></tr>
+            <tr><td class="col-term">Dropout &amp; L1 / L2</td><td class="col-pron">دراپ‌اَوت</td><td class="col-def">غیرفعال‌سازی تصادفی نورون‌ها در آموزش و جریمه وزن‌های بزرگ (<span class="ltr">L1/L2</span>) برای جلوگیری از بیش‌برازش</td></tr>
+            <tr><td class="col-term">Early Stopping &amp; Augment</td><td class="col-pron">اِرلی اِستاپینگ</td><td class="col-def">توقف خودکار هنگام افت نکردن <span class="ltr">val_loss</span> و ایجاد تغییر تصادفی روی تصاویر آموزش</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </article>
+
+    <!-- ==================== TERM 5 ==================== -->
+    <article class="term-sheet visible-term" id="sheet-term5" data-term="term5">
+      <header class="cs-header">
+        <div class="cs-brand">
+          <img class="cs-logo" src="https://aiolearn.com/wp-content/uploads/2023/10/main-logo-aiolearn-300x300.webp" alt="لوگوی آکادمی آیولرن" onerror="this.style.display='none'">
+          <div>
+            <div class="cs-kicker">آکادمی آموزشی آیولرن — واژه‌نامه جیبی هنرجو</div>
+            <h1 class="cs-title">دیکشنری اصطلاحات بینایی مدرن، ترنسفورمرها و LLM</h1>
+          </div>
+        </div>
+        <div class="cs-meta">
+          <strong>هوش مصنوعی — ترم ۵</strong>
+          <span>YOLO، Hugging Face، Transformer، BERT، GPT، GAN، LoRA و Ollama</span>
+        </div>
+      </header>
+
+      <section class="cat-block">
+        <h2 class="cat-title"><span>۱. مدل‌های آماده و بینایی ماشین پیشرفته (YOLO &amp; OpenCV)</span><span class="cat-tag">ترم ۵</span></h2>
+        <table class="dict-table">
+          <thead><tr><th>اصطلاح</th><th>تلفظ</th><th>معنی و کاربرد کوتاه</th></tr></thead>
+          <tbody>
+            <tr><td class="col-term">Pretrained Model</td><td class="col-pron">پری‌تِرِینْد</td><td class="col-def">مدل آماده آموزش‌دیده روی میلیون‌ها داده بزرگ برای استفاده مستقیم یا شروع سریع پروژه</td></tr>
+            <tr><td class="col-term">COCO Dataset</td><td class="col-pron">کوکو</td><td class="col-def">مجموعه‌داده استاندارد بینایی ماشین شامل تصاویر اشیای روزمره برای آموزش و سنجش مدل‌ها</td></tr>
+            <tr><td class="col-term">YOLO (v8 / 11 / 26)</td><td class="col-pron">یولو</td><td class="col-def">خانواده مدل‌های سریع <span class="ltr">Ultralytics</span> برای تشخیص و بخش‌بندی اشیا در تصویر و ویدئو</td></tr>
+            <tr><td class="col-term">NMS (Non-Max Suppression)</td><td class="col-pron">اِن‌اِم‌اِس</td><td class="col-def">فیلتر حذف کادرهای اضافی تکراری دور یک شیء (نسخه‌های جدیدی مانند <span class="ltr">YOLO26</span> حالت بدون NMS دارند)</td></tr>
+            <tr><td class="col-term">Image Classification</td><td class="col-pron">کِلَسیفیکِیشِن</td><td class="col-def">تشخیص دسته کلی تصویر بدون مشخص کردن محل دقیق یا کادر دور اشیا</td></tr>
+            <tr><td class="col-term">Object Detection &amp; BBox</td><td class="col-pron">دیتِکشِن</td><td class="col-def">تشخیص نوع و محل اشیا با کادر مستطیلی (<span class="ltr">Bounding Box</span>) همراه با میزان اطمینان (<span class="ltr">Confidence</span>)</td></tr>
+            <tr><td class="col-term">xyxy / xyxyn / xywhn</td><td class="col-pron">مختصات کادر</td><td class="col-def">فرمت مختصات دو گوشه یا مرکز و ابعاد کادر (پسوند <span class="ltr">n</span> به معنی مقادیر نرمال‌شده بین ۰ و ۱ است)</td></tr>
+            <tr><td class="col-term">Segmentation &amp; Mask</td><td class="col-pron">سِگمِنتِیشِن</td><td class="col-def">تعیین مرز و شکل دقیق هر شیء در سطح تک‌تک پیکسل‌ها با ماسک (<span class="ltr">Mask</span>)</td></tr>
+            <tr><td class="col-term">IoU &amp; mAP</td><td class="col-pron">آی‌او‌یو / اِم‌اِی‌پی</td><td class="col-def">نسبت هم‌پوشانی کادر پیش‌بینی با واقعی (<span class="ltr">IoU</span>) و میانگین دقت کلی مدل تشخیص اشیا (<span class="ltr">mAP</span>)</td></tr>
+            <tr><td class="col-term">OpenCV (BGR / cv2)</td><td class="col-pron">اُپِن‌سی‌وی</td><td class="col-def">کتابخانه پردازش تصویر که عکس را با ترتیب رنگی <span class="ltr">BGR</span> می‌خواند و کادر و متن رسم می‌کند</td></tr>
+            <tr><td class="col-term">AGPL-3.0 / Enterprise Lic.</td><td class="col-pron">لایسِنس</td><td class="col-def">مجوز <span class="ltr">Ultralytics YOLO</span>؛ برای استفاده تجاری بسته‌متن بدون انتشار کد منبع، مجوز تجاری لازم است</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="cat-block">
+        <h2 class="cat-title"><span>۲. ترنسفورمرها، مدل‌های زبانی بزرگ (LLM)، Fine-Tuning و سخت‌افزار</span><span class="cat-tag">ترم ۵</span></h2>
+        <table class="dict-table">
+          <thead><tr><th>اصطلاح</th><th>تلفظ</th><th>معنی و کاربرد کوتاه</th></tr></thead>
+          <tbody>
+            <tr><td class="col-term">Generative AI (GenAI)</td><td class="col-pron">جِنِرِتیو اِی‌ای</td><td class="col-def">هوش مصنوعی مولد که به‌جای صرفاً دسته‌بندی، محتوای جدید (متن، تصویر یا صوت) تولید می‌کند</td></tr>
+            <tr><td class="col-term">Hugging Face &amp; pipeline()</td><td class="col-pron">هاگینگ فِیس</td><td class="col-def">پلتفرم اشتراک‌گذاری مدل‌ها و تابع ساده <span class="ltr">pipeline()</span> برای اجرای سریع یا ذخیره آفلاین مدل</td></tr>
+            <tr><td class="col-term">Transformer</td><td class="col-pron">تِرَنسفورمِر</td><td class="col-def">معماری مدرن پردازش موازی متن بدون محدودیت ترتیب‌خوانی کندِ شبکه‌های <span class="ltr">RNN/LSTM</span></td></tr>
+            <tr><td class="col-term">Attention &amp; Self-Attention</td><td class="col-pron">اَتِنشِن</td><td class="col-def">مکانیزم توجه برای یافتن ارتباط معنایی بین کلمات دور و نزدیک در یک جمله</td></tr>
+            <tr><td class="col-term">Encoder vs Decoder</td><td class="col-pron">اِنکودِر / دیکودِر</td><td class="col-def">بخش درک ورودی (پایه <span class="ltr">BERT</span>) در برابر بخش تولید خروجی توکن به توکن (پایه <span class="ltr">GPT</span>)</td></tr>
+            <tr><td class="col-term">BERT &amp; Masked LM</td><td class="col-pron">بِرت</td><td class="col-def">مدل دوطرفه <span class="ltr">Encoder</span>؛ آموزش‌دیده با حدس کلمات پنهان‌شده (<span class="ltr">[MASK]</span>) برای درک و دسته‌بندی متن</td></tr>
+            <tr><td class="col-term">GPT &amp; Hallucination</td><td class="col-pron">جی‌پی‌تی / هَلوسین</td><td class="col-def">مدل تولید متن با پیش‌بینی توکن بعدی؛ ممکن است گاهی اطلاعات نادرست با لحن مطمئن بسازد</td></tr>
+            <tr><td class="col-term">GAN (Mode Collapse)</td><td class="col-pron">گَن</td><td class="col-def">رقابت مولد (<span class="ltr">Generator</span>) و تشخیص‌دهنده (<span class="ltr">Discriminator</span>)؛ ناپایداری می‌تواند خروجی‌های تکراری بسازد</td></tr>
+            <tr><td class="col-term">Transfer Learning &amp; Fine-Tune</td><td class="col-pron">فاین‌تیونینگ</td><td class="col-def">استفاده از دانش مدل آماده و بازآموزی آن با داده‌های اختصاصی پروژه</td></tr>
+            <tr><td class="col-term">LoRA &amp; QLoRA (4-bit)</td><td class="col-pron">لورا / کیو-لورا</td><td class="col-def">آموزش آداپتورهای کوچک؛ <span class="ltr">QLoRA</span> وزن‌های پایه را ۴-بیتی کوانتیزه کرده و مصرف <span class="ltr">VRAM</span> را کم می‌کند</td></tr>
+            <tr><td class="col-term">Class Imbalance</td><td class="col-pron">کِلَس ایمبَلَنس</td><td class="col-def">اختلاف شدید تعداد نمونه‌های دسته‌ها که با وزن‌دهی کلاس‌ها یا <span class="ltr">Data Augmentation</span> رفع می‌شود</td></tr>
+            <tr><td class="col-term">LLM &amp; Prompt Engineering</td><td class="col-pron">اِل‌اِل‌اِم / پرامپت</td><td class="col-def">مدل زبانی بزرگ و هنر طراحی پیام‌های <span class="ltr">system / user</span> برای گرفتن دقیق‌ترین پاسخ از آن</td></tr>
+            <tr><td class="col-term">Context Window</td><td class="col-pron">کانتِکست ویندو</td><td class="col-def">حداکثر گنجایش حافظه کوتاه‌مدت مدل در گفتگو؛ با پر شدن آن تاریخچه قدیمی خلاصه یا کوتاه می‌شود</td></tr>
+            <tr><td class="col-term">Zero-shot &amp; RAG</td><td class="col-pron">زیروشات / رَگ</td><td class="col-def">پاسخ‌گویی بدون آموزش اضافه یا اتصال مدل زبانی به اسناد واقعی برای کاهش خطا و توهم</td></tr>
+            <tr><td class="col-term">Ollama &amp; Local vs Cloud</td><td class="col-pron">اولاما</td><td class="col-def">ابزار اجرای آفلاین مدل‌ها (<span class="ltr">llama3.2, Qwen, Gemma, llama4</span>) روی سیستم در برابر <span class="ltr">API</span> ابری</td></tr>
+            <tr><td class="col-term">Training, Inference &amp; Latency</td><td class="col-pron">اینفِرِنس / لِیتِنسی</td><td class="col-def">مرحله یادگیری مدل در برابر استفاده عملی (<span class="ltr">Inference</span>)، تأخیر پاسخ (<span class="ltr">Latency</span>) و حافظه <span class="ltr">GPU VRAM</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </article>
+
+    <div id="emptyMsg" class="empty-msg">موردی مطابق جستجوی شما پیدا نشد.</div>
+  </main>
+
+  <script>
+    let activeTerm = 'all';
+
+    function selectTerm(term) {
+      activeTerm = term;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === term);
+      });
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      let totalVisibleRows = 0;
+
+      document.querySelectorAll('.term-sheet').forEach(sheet => {
+        const matchTerm = (activeTerm === 'all' || sheet.dataset.term === activeTerm);
+        if (!matchTerm) {
+          sheet.style.display = 'none';
+          sheet.classList.remove('visible-term');
+          return;
+        }
+        let sheetRows = 0;
+        sheet.querySelectorAll('.cat-block').forEach(sec => {
+          let secRows = 0;
+          sec.querySelectorAll('tbody tr').forEach(tr => {
+            const txt = tr.innerText.toLowerCase();
+            const show = !q || txt.includes(q);
+            tr.style.display = show ? '' : 'none';
+            if (show) { secRows++; sheetRows++; totalVisibleRows++; }
+          });
+          sec.style.display = secRows > 0 ? '' : 'none';
+        });
+        const showSheet = sheetRows > 0;
+        sheet.style.display = showSheet ? '' : 'none';
+        sheet.classList.toggle('visible-term', showSheet);
+      });
+
+      document.getElementById('emptyMsg').style.display = totalVisibleRows === 0 ? 'block' : 'none';
+    }
+
+    (function initFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      const t = params.get('term');
+      if (t && ['term1', 'term2', 'term3', 'term4', 'term5'].includes(t)) {
+        selectTerm(t);
+      }
+    })();
+  </script>
+</body>
+</html>
